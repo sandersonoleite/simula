@@ -1,0 +1,15 @@
+# app.py
+import streamlit as st
+
+st.title("💰 Simulador de Investimento com IA")
+
+valor_inicial = st.number_input("Valor inicial (R$)", min_value=0.0, step=100.0)
+taxa = st.number_input("Taxa de rendimento mensal (%)", min_value=0.0, step=0.1)
+meses = st.number_input("Prazo (meses)", min_value=1, step=1)
+
+if st.button("Calcular"):
+    valor_final = valor_inicial * ((1 + (taxa / 100)) ** meses)
+    crescimento = valor_final - valor_inicial
+    st.success(f"💵 Valor final: R$ {valor_final:,.2f}")
+    st.info(f"Seu investimento cresceu R$ {crescimento:,.2f} em {meses} meses.")
+
